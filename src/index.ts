@@ -12,6 +12,7 @@ dotenv.config();
 
 import jwt from 'jsonwebtoken';
 import cors from 'cors';
+import { verifyToken } from './middleware';
 
 app.use(cors())
 app.use(express.json())
@@ -70,6 +71,11 @@ app.post('/signin', async (req, res) => {
         message: "Signin sucess",
         token
     });
+})
+
+app.get('/home', verifyToken, (req, res) => {
+    //@ts-ignore
+    res.json({ message: "Welcome!" });
 })
 
 async function main() {

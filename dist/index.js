@@ -21,6 +21,9 @@ const dotenv_1 = __importDefault(require("dotenv"));
 const db_1 = require("./db");
 dotenv_1.default.config();
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
+const cors_1 = __importDefault(require("cors"));
+const middleware_1 = require("./middleware");
+app.use((0, cors_1.default)());
 app.use(express_1.default.json());
 const signupSchema = zod_1.z.object({
     username: zod_1.z.string().min(3),
@@ -66,6 +69,10 @@ app.post('/signin', (req, res) => __awaiter(void 0, void 0, void 0, function* ()
         token
     });
 }));
+app.get('/home', middleware_1.verifyToken, (req, res) => {
+    //@ts-ignore
+    res.json({ message: `Welcome ${req.user.email}!` });
+});
 function main() {
     return __awaiter(this, void 0, void 0, function* () {
         try {
